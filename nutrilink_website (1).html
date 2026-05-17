@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriLink Health Kitchens</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #ffffff;
+      color: #1a1a18;
+    }
+
+    /* ── NAVBAR ── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e8e6e0;
+      padding: 0 5%;
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #0F6E56;
+      text-decoration: none;
+    }
+    .nav-logo span { color: #1a1a18; }
+    nav ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    nav ul a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #5f5e5a;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: #0F6E56; }
+    .nav-cta {
+      background: #0F6E56;
+      color: #fff !important;
+      padding: 8px 20px;
+      border-radius: 6px;
+      transition: background 0.2s !important;
+    }
+    .nav-cta:hover { background: #085041 !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #0B5C47 0%, #0F6E56 50%, #1D9E75 100%);
+      padding: 100px 5% 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -100px; right: -100px;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.04);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -80px; left: 20%;
+      width: 350px; height: 350px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.03);
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-eyebrow {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #9FE1CB;
+      margin-bottom: 1.25rem;
+    }
+    .hero-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 52px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+    }
+    .hero-lead {
+      font-size: 17px;
+      color: #cdf0e4;
+      line-height: 1.8;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+    .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: #fff;
+      color: #0F6E56;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #E1F5EE; transform: translateY(-1px); }
+    .btn-secondary {
+      background: transparent;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1.5px solid rgba(255,255,255,0.4);
+      transition: background 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { background: rgba(255,255,255,0.1); }
+    .hero-badges { margin-top: 2rem; display: flex; gap: 10px; flex-wrap: wrap; }
+    .badge {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 13px;
+      color: #E1F5EE;
+    }
+    /* hero right: menu preview cards */
+    .hero-cards { display: flex; flex-direction: column; gap: 14px; }
+    .hero-card {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px;
+      padding: 18px 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      backdrop-filter: blur(4px);
+    }
+    .hero-card-icon { font-size: 32px; flex-shrink: 0; }
+    .hero-card-name { font-size: 15px; font-weight: 500; color: #fff; }
+    .hero-card-desc { font-size: 13px; color: #9FE1CB; margin-top: 2px; }
+    .hero-card-price { margin-left: auto; font-size: 15px; font-weight: 500; color: #5DCAA5; white-space: nowrap; }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      background: #085041;
+      padding: 28px 5%;
+    }
+    .stats-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #5DCAA5;
+    }
+    .stat-label { font-size: 13px; color: #9FE1CB; margin-top: 4px; }
+
+    /* ── SECTION COMMONS ── */
+    section { padding: 80px 5%; }
+    .section-inner { max-width: 1200px; margin: 0 auto; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #1D9E75;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      font-weight: 700;
+      color: #1a1a18;
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      font-size: 16px;
+      color: #5f5e5a;
+      line-height: 1.75;
+      max-width: 640px;
+      margin-bottom: 3rem;
+    }
+
+    /* ── IMAGE / KITCHEN SECTION ── */
+    .kitchen-section { background: #f4f9f7; }
+    .kitchen-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .kitchen-visual {
+      background: #085041;
+      border-radius: 20px;
+      padding: 2.5rem;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .kitchen-visual-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #fff;
+      margin-bottom: 0.75rem;
+    }
+    .kitchen-visual-desc { font-size: 14px; color: #9FE1CB; line-height: 1.8; }
+    .menu-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 1.5rem;
+    }
+    .menu-item {
+      background: rgba(255,255,255,0.08);
+      border-radius: 10px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .menu-emoji { font-size: 26px; display: block; margin-bottom: 6px; }
+    .menu-name { font-size: 12px; color: #E1F5EE; font-weight: 500; }
+    .menu-price { font-size: 11px; color: #5DCAA5; margin-top: 3px; }
+    .kitchen-text p {
+      font-size: 15px;
+      color: #444441;
+      line-height: 1.85;
+      margin-bottom: 1.25rem;
+    }
+    .tag {
+      display: inline-block;
+      background: #E1F5EE;
+      color: #085041;
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 500;
+      margin: 4px 4px 4px 0;
+    }
+
+    /* ── ABOUT / PERSONAL ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .founder-card {
+      background: #fff;
+      border: 1px solid #e8e6e0;
+      border-radius: 20px;
+      padding: 2rem;
+    }
+    .founder-top { display: flex; gap: 1rem; align-items: center; margin-bottom: 1.25rem; }
+    .founder-avatar {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: #0F6E56;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 500; font-size: 18px; color: #E1F5EE;
+      flex-shrink: 0;
+    }
+    .founder-name { font-weight: 500; font-size: 16px; color: #1a1a18; }
+    .founder-role { font-size: 13px; color: #888780; margin-top: 2px; }
+    .founder-bio { font-size: 15px; color: #5f5e5a; line-height: 1.8; }
+    .testimonial-card {
+      background: #f4f9f7;
+      border-radius: 20px;
+      padding: 2rem;
+      border-left: 4px solid #1D9E75;
+    }
+    .testimonial-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: #2C2C2A;
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+    }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #1D9E75;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 500; color: #fff;
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-weight: 500; font-size: 14px; color: #1a1a18; }
+    .testimonial-title { font-size: 12px; color: #888780; margin-top: 2px; }
+
+    /* ── PRODUCT SPECS ── */
+    .specs-section { background: #1a1a18; }
+    .specs-section .section-title { color: #fff; }
+    .specs-section .section-label { color: #5DCAA5; }
+    .specs-section .section-sub { color: #b4b2a9; }
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .spec-card {
+      background: #2C2C2A;
+      border: 1px solid #444441;
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .spec-icon {
+      width: 40px; height: 40px;
+      background: #085041;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px;
+      margin-bottom: 1rem;
+    }
+    .spec-title { font-weight: 500; font-size: 15px; color: #fff; margin-bottom: 6px; }
+    .spec-val { font-size: 14px; color: #888780; line-height: 1.6; }
+
+    /* ── CONTACT ── */
+    .contact-section { background: #f4f9f7; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 16px 0;
+      border-bottom: 1px solid #d3d1c7;
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-icon {
+      width: 40px; height: 40px;
+      background: #E1F5EE;
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      color: #0F6E56;
+    }
+    .contact-label { font-size: 12px; color: #888780; margin-bottom: 3px; }
+    .contact-val { font-size: 15px; color: #1a1a18; font-weight: 500; }
+
+    /* ── DISCUSSION ── */
+    .discussion-section { background: #0F6E56; }
+    .discussion-section .section-label { color: #9FE1CB; }
+    .discussion-section .section-title { color: #fff; }
+    .discussion-inner {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .discussion-question {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: #E1F5EE;
+      line-height: 1.65;
+      margin-bottom: 2.5rem;
+      background: rgba(255,255,255,0.07);
+      border-radius: 16px;
+      padding: 2rem 2.5rem;
+      border-left: 4px solid #5DCAA5;
+      text-align: left;
+    }
+    .reply-area {
+      width: 100%;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #1a1a18;
+      background: #fff;
+      resize: vertical;
+      min-height: 100px;
+      margin-bottom: 14px;
+    }
+    .reply-area:focus { outline: none; border-color: #5DCAA5; }
+    .reply-btn {
+      background: #fff;
+      color: #0F6E56;
+      border: none;
+      border-radius: 8px;
+      padding: 13px 30px;
+      font-size: 15px;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .reply-btn:hover { background: #E1F5EE; transform: translateY(-1px); }
+    .replies-list { margin-top: 2rem; text-align: left; }
+    .reply-item {
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #E1F5EE;
+      margin-bottom: 10px;
+      line-height: 1.7;
+    }
+    .reply-item strong { color: #9FE1CB; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #111110;
+      padding: 40px 5%;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: #5DCAA5;
+      margin-bottom: 12px;
+    }
+    .footer-tagline { font-size: 14px; color: #5f5e5a; margin-bottom: 16px; }
+    .footer-copy { font-size: 13px; color: #444441; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .kitchen-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-cards { display: none; }
+      .hero-headline { font-size: 36px; }
+      .specs-grid { grid-template-columns: 1fr 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 580px) {
+      .specs-grid { grid-template-columns: 1fr; }
+      .stats-inner { grid-template-columns: 1fr 1fr; }
+      .section-title { font-size: 28px; }
+      nav ul { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">NutriLink <span>Health Kitchens</span></a>
+      <nav>
+        <ul>
+          <li><a href="#kitchen">Our Kitchen</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#product">Product</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#discuss" class="nav-cta">Join the conversation</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 1. LEAD PARAGRAPH / HERO -->
+  <section class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">Real food. Real communities. Real health.</p>
+        <h1 class="hero-headline">Nutritious meals built for every neighbourhood.</h1>
+        <p class="hero-lead">NutriLink Health Kitchens is a fast-casual franchise making chef-crafted, culturally relevant, and genuinely affordable healthy food accessible to low- and middle-income communities — because good nutrition should never be a privilege.</p>
+        <div class="hero-buttons">
+          <a href="#product" class="btn-primary">Explore our meals</a>
+          <a href="#discuss" class="btn-secondary">Share your thoughts</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge">Franchise model</span>
+          <span class="badge">Community-first</span>
+          <span class="badge">Lagos &amp; beyond</span>
+        </div>
+      </div>
+      <div class="hero-cards">
+        <div class="hero-card">
+          <span class="hero-card-icon">🥗</span>
+          <div>
+            <div class="hero-card-name">Jollof Grain Bowl</div>
+            <div class="hero-card-desc">High-fibre · locally sourced grains</div>
+          </div>
+          <div class="hero-card-price">From ₦1,800</div>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-icon">🍲</span>
+          <div>
+            <div class="hero-card-name">Protein Bean Stew</div>
+            <div class="hero-card-desc">Plant-based · diabetic-friendly</div>
+          </div>
+          <div class="hero-card-price">From ₦1,500</div>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-icon">🥤</span>
+          <div>
+            <div class="hero-card-name">Wellness Drink</div>
+            <div class="hero-card-desc">No added sugar · natural ingredients</div>
+          </div>
+          <div class="hero-card-price">From ₦600</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div><div class="stat-num">3</div><div class="stat-label">Meal formats available</div></div>
+      <div><div class="stat-num">₦600+</div><div class="stat-label">Starting price per item</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Whole-food ingredients</div></div>
+      <div><div class="stat-num">FSMA</div><div class="stat-label">Compliant food safety</div></div>
+    </div>
+  </div>
+
+  <!-- 2. RELEVANT IMAGE / KITCHEN -->
+  <section class="kitchen-section" id="kitchen">
+    <div class="section-inner">
+      <div class="kitchen-grid">
+        <div class="kitchen-visual">
+          <div>
+            <h2 class="kitchen-visual-title">A kitchen that looks like your community</h2>
+            <p class="kitchen-visual-desc">Picture a bright, welcoming fast-casual kitchen — warm lighting, open counters, staff in green aprons. The menu board shows locally adapted dishes: jollof grain bowls, protein-rich bean stews, leafy soups made from ingredients sourced from nearby vendors. Every item is calorie-transparent and priced within everyday reach.</p>
+          </div>
+          <div class="menu-preview">
+            <div class="menu-item"><span class="menu-emoji">🥗</span><div class="menu-name">Grain Bowl</div><div class="menu-price">₦1,800</div></div>
+            <div class="menu-item"><span class="menu-emoji">🍲</span><div class="menu-name">Protein Stew</div><div class="menu-price">₦1,500</div></div>
+            <div class="menu-item"><span class="menu-emoji">🥤</span><div class="menu-name">Wellness Drink</div><div class="menu-price">₦600</div></div>
+          </div>
+        </div>
+        <div class="kitchen-text">
+          <p class="section-label">Our vision</p>
+          <h2 class="section-title">Where health meets culture</h2>
+          <p>The queue at a NutriLink kitchen is a mix of office workers grabbing lunch, mothers picking up family packs, and students choosing a wholesome meal over processed alternatives. We believe the food you eat every day should reflect who you are — your flavours, your ingredients, your community.</p>
+          <p>Every NutriLink location adapts its menu to the cultural food identity of its neighbourhood, while maintaining consistent nutritional standards across the entire franchise network.</p>
+          <div>
+            <span class="tag">Whole foods</span>
+            <span class="tag">Local sourcing</span>
+            <span class="tag">Culturally relevant</span>
+            <span class="tag">Health equity</span>
+            <span class="tag">Affordable nutrition</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PERSONAL EXPERIENCE + TESTIMONIAL -->
+  <section id="about" style="background:#fff;">
+    <div class="section-inner">
+      <p class="section-label">The people behind NutriLink</p>
+      <h2 class="section-title">Built from lived experience.</h2>
+      <p class="section-sub">NutriLink was not conceived in a boardroom. It was shaped by a genuine understanding of the communities it serves.</p>
+      <div class="about-grid">
+        <div class="founder-card">
+          <div class="founder-top">
+            <div class="founder-avatar">NL</div>
+            <div>
+              <div class="founder-name">NutriLink Founder</div>
+              <div class="founder-role">Entrepreneur &amp; Community Health Advocate</div>
+            </div>
+          </div>
+          <p class="founder-bio">I launched NutriLink Health Kitchens after observing a persistent gap in my community: fast food was everywhere, but affordable, genuinely nutritious food was not. My background in business and my lived understanding of the communities we serve convinced me that health equity must be built into the supply chain, the menu, and the pricing model — not treated as an afterthought. NutriLink is my answer to that challenge: a franchise system designed to scale without losing the cultural soul of every neighbourhood it enters.</p>
+        </div>
+        <div>
+          <p style="font-size:13px; font-weight:500; letter-spacing:2px; text-transform:uppercase; color:#1D9E75; margin-bottom:1rem;">Customer testimonial</p>
+          <div class="testimonial-card">
+            <p class="testimonial-quote">"Before NutriLink opened near my office, my lunch options were either expensive health cafés I couldn't afford daily, or fast food that left me sluggish by 3 pm. NutriLink gave me a third option — a proper hot meal with real ingredients, at a price that doesn't feel like a sacrifice. I eat there four times a week now, and I've genuinely noticed a difference in my energy levels."</p>
+            <div class="testimonial-author">
+              <div class="testimonial-avatar">AO</div>
+              <div>
+                <div class="testimonial-name">Adaeze O.</div>
+                <div class="testimonial-title">Administrative Officer, Lagos Island</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. MAIN BODY / PRODUCT INFO -->
+  <section class="specs-section" id="product">
+    <div class="section-inner">
+      <p class="section-label">About the product</p>
+      <h2 class="section-title">Healthy eating, standardised for quality —<br>personalised for culture.</h2>
+      <p class="section-sub">NutriLink Health Kitchens operates at the intersection of nutrition science and community culture. Each franchise location serves a curated menu of whole-food meals — high in protein and fibre, low in ultra-processed ingredients — adapted to the flavour profiles and ingredient availability of its local market. We work directly with regional food vendors to keep costs low and sourcing local, passing those savings on to customers. Our standardised preparation protocols ensure that a NutriLink meal in one city meets the same nutritional benchmark as one in another — while the actual dishes on the board reflect what people in that community actually eat and love.</p>
+      <div class="specs-grid">
+        <div class="spec-card">
+          <div class="spec-icon">🍱</div>
+          <div class="spec-title">Meal formats</div>
+          <div class="spec-val">Dine-in, takeaway, and bulk family packs available at every location.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">💰</div>
+          <div class="spec-title">Price range</div>
+          <div class="spec-val">₦600 – ₦3,500 per item. Designed to fit an everyday budget.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🌿</div>
+          <div class="spec-title">Dietary options</div>
+          <div class="spec-val">High-protein, plant-based, and diabetic-friendly options on every menu.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">🏪</div>
+          <div class="spec-title">Franchise model</div>
+          <div class="spec-val">Owner-operated, community-licensed. Local franchise enquiries welcome.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">📊</div>
+          <div class="spec-title">Nutrition labelling</div>
+          <div class="spec-val">All items are calorie and macro-labelled for full transparency.</div>
+        </div>
+        <div class="spec-card">
+          <div class="spec-icon">✅</div>
+          <div class="spec-title">Food safety</div>
+          <div class="spec-val">FDA FSMA-compliant preparation and handling protocols at every kitchen.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <p class="section-label">Get in touch</p>
+          <h2 class="section-title">We'd love to hear from you.</h2>
+          <p class="section-sub" style="margin-bottom:0;">Whether you're a customer, a community partner, or interested in a franchise opportunity — reach out.</p>
+        </div>
+        <div>
+          <div class="contact-item">
+            <div class="contact-icon">✉️</div>
+            <div><div class="contact-label">Email</div><div class="contact-val">hello@nutrilinkhealthkitchens.com</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div><div class="contact-label">Phone</div><div class="contact-val">+234 (0) 800 NUTRILINK</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div><div class="contact-label">Location</div><div class="contact-val">Lagos, Nigeria — franchise enquiries welcome nationwide</div></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📸</div>
+            <div><div class="contact-label">Instagram</div><div class="contact-val">@nutrilinkhealthkitchens</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. DISCUSSION QUESTION -->
+  <section class="discussion-section" id="discuss">
+    <div class="section-inner">
+      <div class="discussion-inner">
+        <p class="section-label">Join the conversation</p>
+        <h2 class="section-title" style="color:#fff; margin-bottom:2rem;">Your voice shapes our menu.</h2>
+        <div class="discussion-question">
+          "Healthy food in our communities is often either too expensive or too unfamiliar to feel like a real option. If a NutriLink kitchen opened near you tomorrow — serving nutritious meals built around local ingredients at an everyday price — what one dish would you want to see on the menu, and why?"
+        </div>
+        <p style="font-size:14px; color:#9FE1CB; margin-bottom:1.25rem;">Share your answer below — your suggestion might make it onto our next menu board.</p>
+        <textarea class="reply-area" id="replyInput" placeholder="Type your dish suggestion and why you'd love it…"></textarea>
+        <br>
+        <button class="reply-btn" onclick="submitReply()">Post your suggestion</button>
+        <div class="replies-list" id="repliesContainer"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">NutriLink Health Kitchens</div>
+    <p class="footer-tagline">Nourishing communities, one meal at a time.</p>
+    <p class="footer-copy">&copy; 2026 NutriLink Health Kitchens. All rights reserved. Lagos, Nigeria.</p>
+  </footer>
+
+  <script>
+    const replies = [];
+    function submitReply() {
+      const input = document.getElementById('replyInput');
+      const val = input.value.trim();
+      if (!val) return;
+      replies.unshift(val);
+      input.value = '';
+      renderReplies();
+    }
+    function renderReplies() {
+      const container = document.getElementById('repliesContainer');
+      container.innerHTML = replies.map((r, i) =>
+        `<div class="reply-item"><strong>Visitor ${replies.length - i}:</strong> ${r}</div>`
+      ).join('');
+    }
+    document.getElementById('replyInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && e.ctrlKey) submitReply();
+    });
+  </script>
+
+</body>
+</html>
